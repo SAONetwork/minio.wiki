@@ -38,18 +38,12 @@ The default credentials for Minio are `minioadmin:minioadmin`. You can change th
 
 ## Configure SAOClient
 
-Minio uses the existing configuration of SAOClient. Depending on the network you want to connect to (beta or testnet), you can initialize the SAOClient with the following commands:
+Minio uses the existing configuration of SAOClient. Depending on the network you want to connect to (beta network for example), you can initialize the SAOClient with the following commands:
 
 ### For Beta Network:
 
 ```bash
 ./saoclient --chain-address https://rpc-beta.sao.network:443 --gateway https://gateway-beta.sao.network/rpc/v0 init --chain-id sao-20230629 --key-name nancy
-```
-
-### For Testnet:
-
-```bash
-./saoclient --chain-address https://rpc-testnet-node0.sao.network:443 --gateway https://gateway-testnet.storverse.app/rpc/v0 init --chain-id sao-testnet1 --key-name nancy
 ```
 
 ### For a Custom Node:
@@ -60,23 +54,15 @@ If you have your own node, you can initialize the SAOClient with the following c
 ./saoclient --chain-address YOUR_CHAIN_ADDRESS --gateway YOUR_GATEWAY_ADDRESS init --chain-id YOUR_CHAIN_ID --key-name nancy
 ```
 
-Replace `YOUR_CHAIN_ADDRESS` with the address of your chain (e.g., `http://127.0.0.1:26657`), `YOUR_GATEWAY_ADDRESS` with the address of your gateway (e.g., `http://127.0.0.1:5151/rpc/v0`), and `YOUR_CHAIN_ID` with the chain ID of the network you want to connect to (`sao-20230629` for beta, `sao-testnet1` for testnet).
+Replace `YOUR_CHAIN_ADDRESS` with the address of your chain (e.g., `http://127.0.0.1:26657`), `YOUR_GATEWAY_ADDRESS` with the address of your gateway (e.g., `http://127.0.0.1:5151/rpc/v0`), and `YOUR_CHAIN_ID` with the chain ID of the network you want to connect to (`sao-20230629` for beta).
 
-After successful initialization, bY default the configuration should be located at `~/.sao-cli/config.toml` and look like this:
+After successful initialization, by default the configuration should be located at `~/.sao-cli/config.toml` and look like this:
 
 ```toml
-beta:
 GroupId = "YOUR_GROUP_ID"
 KeyName = "nancy"
 ChainAddress = "https://rpc-beta.sao.network:443"
 Gateway = "https://gateway-beta.sao.network/rpc/v0"
-Token = "DEFAULT_TOKEN"
-
-testnet:
-GroupId = "YOUR_GROUP_ID"
-KeyName = "nancy"
-ChainAddress = "https://rpc-testnet-node0.sao.network:443"
-Gateway = "https://gateway-testnet.storverse.app/rpc/v0"
 Token = "DEFAULT_TOKEN"
 ```
 
@@ -87,32 +73,25 @@ In addition to the basic configuration, you can also set the `MultiAddr` option 
 Here's an example of how to set the `MultiAddr` option:
 
 ```toml
-MultiAddr = "/ip4/43.156.118.116/tcp/5153/p2p/12D3KooWKsXVsvbBMiPJeJnwrsYofCqhNLLAjJ9Q9LWQNEFSq74s"
+MultiAddr = "/ip4/8.222.225.178/tcp/5153/p2p/12D3KooWJA2R7RTd6aD2pUdvjN29FdiC8f5edSifXA2tXBcbA2UX"
 ```
 
-You can find the MultiAddr by running the following command, replacing `YOUR_SP_NODE_ADDRESS` with your specific node address:
+You can find the MultiAddr by running the following command, replacing `YOUR_GATEWAY_NODE_ADDRESS` with your specific node address:
 
 ```bash
-saod query node show-node YOUR_SP_NODE_ADDRESS
+saod query node show-node YOUR_GATEWAY_NODE_ADDRESS
 ```
 
-Alternatively, you can use a curl command to find the MultiAddr. Use the appropriate URL depending on the network you are connecting to:
-
-For beta:
+Alternatively, you can use a curl command to find the MultiAddr:
 
 ```bash
-curl -X GET "https://api-beta.sao.network/SaoNetwork/sao/node/node/YOUR_SP_NODE_ADDRESS" -H "accept: application/json"
+curl -X GET "https://api-beta.sao.network/SaoNetwork/sao/node/node/YOUR_GATEWAY_NODE_ADDRESS" -H "accept: application/json"
 ```
 
-For testnet:
 
-```bash
-curl -X GET "https://api-testnet-node0.sao.network/SaoNetwork/sao/node/node/YOUR_SP_NODE_ADDRESS" -H "accept: application/json"
-```
+Replace `YOUR_GATEWAY_NODE_ADDRESS` with the specific address of your node in the curl command as well.
 
-Replace `YOUR_SP_NODE_ADDRESS` with the specific address of your node in the curl command as well.
-
-Look for a TCP peer in the `peer` field, such as `/ip4/43.156.118.116/tcp/5153/p2p/12D3KooWKsXVsvbBMiPJeJnwrsYofCqhNLLAjJ9Q9LWQNEFSq74s`.
+Look for a TCP peer in the `peer` field, such as `/ip4/8.222.225.178/tcp/5153/p2p/12D3KooWJA2R7RTd6aD2pUdvjN29FdiC8f5edSifXA2tXBcbA2UX`
 
 ## Start the Server
 
