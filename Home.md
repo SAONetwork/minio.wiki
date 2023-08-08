@@ -5,7 +5,7 @@ This guide will walk you through the process of using Minio with SAONetwork.
 ## Prerequisites
 
 - Git
-- Go (version 1.19)
+- Go (version 1.19.x)
 
 ## Clone the Repository
 
