@@ -1,6 +1,6 @@
-# Quickstart Guide: Using Minio with SAONetwork
+# Quickstart Guide: Using MinIO with SAONetwork
 
-This guide will walk you through the process of using Minio with SAONetwork.
+This guide will walk you through the process of using MinIO with SAONetwork.
 
 ## Prerequisites
 
@@ -9,7 +9,7 @@ This guide will walk you through the process of using Minio with SAONetwork.
 
 ## Clone the Repository
 
-First, clone the Minio repository from GitHub. You can do this by running the following command:
+First, clone the MinIO repository from GitHub. You can do this by running the following command:
 
 ```bash
 git clone git@github.com:SAONetwork/minio.git
@@ -38,7 +38,7 @@ The default credentials for Minio are `minioadmin:minioadmin`. You can change th
 
 ## Configure SAOClient
 
-Minio uses the existing configuration of SAOClient. Depending on the network you want to connect to (beta network for example), you can initialize the SAOClient with the following commands:
+MinIO uses the existing configuration of SAOClient. Depending on the network you want to connect to (beta network for example), you can initialize the SAOClient with the following commands:
 
 ### For Beta Network:
 
@@ -95,16 +95,16 @@ Look for a TCP peer in the `peer` field, such as `/ip4/8.222.225.178/tcp/5153/p2
 
 ## Start the Server
 
-You can start the Minio server by running the following command:
+You can start the MinIO server by running the following command:
 
 ```bash
 ./minio server /data_folder
 ```
 
-Replace `/data_folder` with the path to the folder where you want Minio to store its data.
+Replace `/data_folder` with the path to the folder where you want MinIO to store its data.
 
 ## Concept
 
-In the context of SAONetwork, a Minio bucket maps to a group ID in SAO, and an object name in Minio maps to an alias in SAO. This mapping allows you to interact with SAONetwork using familiar S3 operations.
+In the context of SAONetwork, a MinIO bucket maps to a group ID in SAO, and an object name in MinIO maps to an alias in SAO. This mapping allows you to interact with SAONetwork using familiar S3 operations.
 
-You should now have a working Minio server that's configured to work with SAONetwork. You can use the Minio client or any S3-compatible client to interact with your Minio server.
+You should now have a working MinIO server that's configured to work with SAONetwork. You can use the MinIO client or any S3-compatible client to interact with your MinIO server.
