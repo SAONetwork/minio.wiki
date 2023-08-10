@@ -1,6 +1,6 @@
-# Developer Guide: Using Go with Minio and SAONetwork
+# Developer Guide: Using Go with MinIO and SAONetwork
 
-This guide will walk you through the process of using Go with Minio and SAONetwork to upload and download data.
+This guide will walk you through the process of using Go with MinIO and SAONetwork to upload and download data.
 
 ## Prerequisites
 
@@ -30,7 +30,7 @@ import (
 
 ## Step 2: Configure the AWS SDK
 
-In `main.go`, configure the AWS SDK with your Minio server's URL and credentials:
+In `main.go`, configure the AWS SDK with your MinIO server's URL and credentials:
 
 ```go
 func main() {
@@ -46,7 +46,7 @@ func main() {
 }
 ```
 
-Replace `"http://localhost:9000"`, `"minioadmin"`, and `"minioadmin"` with your Minio server's URL and credentials.
+Replace `"http://localhost:9000"`, `"minioadmin"`, and `"minioadmin"` with your MinIO server's URL and credentials.
 
 ## Step 3: Upload a File
 
@@ -126,4 +126,4 @@ go run main.go
 
 ## Conclusion
 
-You should now have a working Go application that interacts with a Minio server configured to work with SAONetwork. You can use this application to upload and download data. In SAO Network, the 'bucket' concept is represented as 'platformId', which doesn't need to be created beforehand. However, the bucket creation step is still necessary for Minio to function correctly.
+You should now have a working Go application that interacts with a MinIO server configured to work with SAONetwork. You can use this application to upload and download data. In SAO Network, the 'bucket' concept is represented as 'platformId', which doesn't need to be created beforehand. However, the bucket creation step is still necessary for MinIO to function correctly.
