@@ -92,6 +92,14 @@ public class S3Service {
         Map<String, String> userMetadata = objectMetadata.getUserMetadata();
         return userMetadata;
     }
+
+    public void putBucketPolicy(String bucketName, String policyJson) {
+        if (s3Client.doesBucketExistV2(bucketName)) {
+            s3Client.setBucketPolicy(bucketName, policyJson);
+        } else {
+            throw new IllegalArgumentException("Bucket does not exist: " + bucketName);
+        }
+    }
 }
 ```
 
